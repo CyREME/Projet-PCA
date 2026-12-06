@@ -7,10 +7,10 @@
     <property name="type-hint">dialog</property>
     <property name="program-name">Follow</property>
     <property name="version">1.0</property>
-    <property name="comments" translatable="yes">Logiciel de suivi a des modifications entre deux textes (Projet PCA).</property>
+    <property name="comments" translatable="yes">Logiciel de suivi des modifications entre deux textes (Projet PCA).</property>
     <property name="authors">Léo LACROIX
 Emeric CELLIER</property>
-    <property name="logo-icon-name">image-missing</property>
+    <property name="logo-icon-name">accessories-text-editor</property>
     <child internal-child="vbox">
       <object class="GtkBox">
         <property name="can-focus">False</property>
@@ -33,54 +33,34 @@ Emeric CELLIER</property>
       </object>
     </child>
   </object>
-  <object class="GtkFileChooserDialog" id="fileChooserDialog">
-    <property name="can-focus">False</property>
-    <property name="type-hint">dialog</property>
-    <child internal-child="vbox">
-      <object class="GtkBox">
-        <property name="can-focus">False</property>
-        <property name="orientation">vertical</property>
-        <property name="spacing">2</property>
-        <child internal-child="action_area">
-          <object class="GtkButtonBox">
-            <property name="can-focus">False</property>
-            <property name="layout-style">end</property>
-            <child>
-              <placeholder/>
-            </child>
-            <child>
-              <placeholder/>
-            </child>
-          </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">False</property>
-            <property name="position">0</property>
-          </packing>
-        </child>
-        <child>
-          <placeholder/>
-        </child>
-      </object>
-    </child>
+  <object class="GtkAdjustment" id="adjustment1">
+    <property name="upper">100</property>
+    <property name="step-increment">1</property>
+    <property name="page-increment">10</property>
+  </object>
+  <object class="GtkAdjustment" id="adjustment2">
+    <property name="upper">100</property>
+    <property name="step-increment">1</property>
+    <property name="page-increment">10</property>
   </object>
   <object class="GtkImage" id="image1">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
-    <property name="stock">gtk-missing-image</property>
+    <property name="icon-name">document-open</property>
   </object>
   <object class="GtkImage" id="image2">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
-    <property name="stock">gtk-missing-image</property>
+    <property name="icon-name">document-open</property>
   </object>
   <object class="GtkImage" id="image3">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
-    <property name="stock">gtk-missing-image</property>
+    <property name="icon-name">view-refresh</property>
   </object>
   <object class="GtkWindow" id="mainWindow">
     <property name="can-focus">False</property>
+    <property name="title" translatable="yes">Follow</property>
     <child>
       <object class="GtkBox">
         <property name="visible">True</property>
@@ -201,7 +181,7 @@ Emeric CELLIER</property>
               <object class="GtkLabel" id="refFileName">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
-                <property name="label" translatable="yes">label</property>
+                <property name="label" translatable="yes">Aucun fichier de référence</property>
               </object>
               <packing>
                 <property name="left-attach">0</property>
@@ -209,30 +189,10 @@ Emeric CELLIER</property>
               </packing>
             </child>
             <child>
-              <object class="GtkScrolledWindow" id="refScrolledWindow">
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="hexpand">True</property>
-                <property name="vexpand">True</property>
-                <property name="window-placement">bottom-left</property>
-                <property name="shadow-type">in</property>
-                <child>
-                  <object class="GtkTextView" id="refTextView">
-                    <property name="visible">True</property>
-                    <property name="can-focus">True</property>
-                  </object>
-                </child>
-              </object>
-              <packing>
-                <property name="left-attach">0</property>
-                <property name="top-attach">0</property>
-              </packing>
-            </child>
-            <child>
               <object class="GtkLabel" id="fileName">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
-                <property name="label" translatable="yes">label</property>
+                <property name="label" translatable="yes">Aucun nouveau texte</property>
               </object>
               <packing>
                 <property name="left-attach">1</property>
@@ -245,6 +205,9 @@ Emeric CELLIER</property>
                 <property name="can-focus">True</property>
                 <property name="hexpand">True</property>
                 <property name="vexpand">True</property>
+                <property name="vadjustment">adjustment2</property>
+                <property name="hscrollbar-policy">automatic</property>
+                <property name="vscrollbar-policy">automatic</property>
                 <property name="shadow-type">in</property>
                 <child>
                   <object class="GtkTextView" id="textView">
@@ -257,6 +220,28 @@ Emeric CELLIER</property>
               </object>
               <packing>
                 <property name="left-attach">1</property>
+                <property name="top-attach">0</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkScrolledWindow" id="refScrolledWindow">
+                <property name="visible">True</property>
+                <property name="can-focus">True</property>
+                <property name="hexpand">True</property>
+                <property name="vexpand">True</property>
+                <property name="vadjustment">adjustment1</property>
+                <property name="hscrollbar-policy">automatic</property>
+                <property name="vscrollbar-policy">automatic</property>
+                <property name="shadow-type">in</property>
+                <child>
+                  <object class="GtkTextView" id="refTextView">
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                  </object>
+                </child>
+              </object>
+              <packing>
+                <property name="left-attach">0</property>
                 <property name="top-attach">0</property>
               </packing>
             </child>

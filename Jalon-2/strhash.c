@@ -3,6 +3,9 @@
 #include <string.h>
 #include "strhash.h"
 
+/* Fonction privée de calcul de la clé de hachage */
+static int calculCle(table_hash * tab, char * mot);
+
 /*Creation d'une table*/
 table_hash * createTableHash(int size){
     if (size<0) return NULL;
@@ -18,8 +21,7 @@ table_hash * createTableHash(int size){
     }
     tab->adresses = adresses;
 
-    // utiliser create de list
-
+    // creation des listes d'adresses vides
     for(int i=0;i<tab->size;i++) {
         tab->adresses[i] = list_create();
     }
@@ -61,7 +63,11 @@ int tableAppendWord(table_hash * tab, char * mot){
     s_node * current = tab->adresses[cle];
 
     while(current!=NULL) {
-        if (strcmp((char *)current->donnee, mot) == 0) return 0;
+        // Si le noeud n'est pas NULL ET que sa donnée ne l'est pas non plus ET qu'il existe déjà
+        if (current != NULL && current->donnee != NULL && strcmp((char *)current->donnee, mot) == 0) {
+            return 0;
+            // on ne fais que retourner sans rien faire de plus
+        }
         current = list_next(current);
     }
 
@@ -108,17 +114,18 @@ void printStatTable(table_hash * tab){
 }
 
 
-/*Calcul clé*/
-int calculCle(table_hash * tab, char * mot) {
+/*Calcul clé (privée au module)*/
+static int calculCle(table_hash * tab, char * mot) {
 
-    int cle = 0;
+    // unsigned : pas de dépassement signé (clé négative) sur les mots longs
+    unsigned int cle = 0;
 
-    for (size_t i = 0; i < strlen(mot); i++) {
+    for (size_t i = 0; mot[i] != '\0'; i++) {
         cle *= 2;
-        cle += (int)mot[i];
+        cle += (unsigned char)mot[i];
     }
 
-    return cle % tab->size;
+    return (int)(cle % (unsigned int)tab->size);
 
 }
 

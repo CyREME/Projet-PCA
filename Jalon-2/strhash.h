@@ -44,8 +44,6 @@ int tableDeleteWord(table_hash * tab, char * mot);
 /*Affichage stat table*/
 void printStatTable(table_hash * tab);
 
-int calculCle(table_hash * tab, char * mot);
-
 void minMaxTotElNode(table_hash * tab, int * min, int * max, int * tot);
 
 float ecartType(table_hash * tab, float moyenne);

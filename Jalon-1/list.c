@@ -130,8 +130,8 @@ s_node * list_create(void) {
    retourne : le pointeur générique (void *) vers la donnée
    -----------------------------------------------------------------
 */
-void * list_get_data(s_node * node) {
-    if (node == NULL) return node;
+void * list_get_data(const s_node * node) {
+    if (node == NULL) return NULL;
     return node->donnee;
 }
 
@@ -154,8 +154,8 @@ void list_set_data(s_node * node, void * data) {
    retourne : le pointeur vers le nœud suivant (ou NULL si fin de liste)
    -----------------------------------------------------------------
 */
-s_node * list_next(s_node * head) {
-    if (head == NULL) return head;
+s_node * list_next(const s_node * head) {
+    if (head == NULL) return NULL;
     return head->next;
 }
 

@@ -4,7 +4,7 @@
 
 // creation token
 token * creation_token(int type, int textOffset, char * str) {
-    token * t = malloc(sizeof(token));
+    token * t = calloc(1, sizeof(token));
     if (t == NULL) return NULL;
 
 
@@ -45,7 +45,7 @@ int textToToken(table_hash * tableHash, texte * txt, char * buffer) {
         char tempWord[512]; // Mot a insérer dans la table, et dans un token.
         int wordC=0; // Taille du mot
         int nbDelimiteur=0;
-        while (buffer[c] != '\n' && buffer[c] != ' ' && buffer[c] != '\t' && buffer[c] != '\0') {
+        while (buffer[c] != '\n' && buffer[c] != '\r' && buffer[c] != ' ' && buffer[c] != '\t' && buffer[c] != '\0') {
             tempWord[wordC++]=buffer[c++];
         }
 
@@ -58,7 +58,7 @@ int textToToken(table_hash * tableHash, texte * txt, char * buffer) {
             }
             
             word[wordC] = '\0';
-            
+                
             tableAppendWord(tableHash, word);
             char * new_word = tableGetWord(tableHash, word);
             token * tk = creation_token(WORD, c-wordC, new_word);
@@ -72,7 +72,7 @@ int textToToken(table_hash * tableHash, texte * txt, char * buffer) {
         }
 
         char tempSpaces[512];
-        while ((buffer[c] == '\n' || buffer[c] == ' ' || buffer[c] == '\t') && buffer[c] != '\0') {
+        while ((buffer[c] == '\n' || buffer[c] == '\r' || buffer[c] == ' ' || buffer[c] == '\t') && buffer[c] != '\0') {
             tempSpaces[nbDelimiteur++]=buffer[c++];
 
         }
